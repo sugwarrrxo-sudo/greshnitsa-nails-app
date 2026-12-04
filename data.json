@@ -3,7 +3,12 @@
     "https://raw.githubusercontent.com/sugwarrrxo-sudo/greshnitsa-nails-app/main/assets/portfolio/20261204_145134_161708.jpg"
   ],
   "reviews": [],
-  "slots": [],
+  "slots": [
+    {
+      "time": "05.12.2026 18:00",
+      "has_extra": false
+    }
+  ],
   "presson_album": [],
   "service_examples": {
     "manicure_base": [],
