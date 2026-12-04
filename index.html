@@ -973,19 +973,41 @@
 
         const tgUser = tg?.initDataUnsafe?.user;
         const clientName = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') : 'Клиент';
-
         const chosenSlot = currentCategory === 'presson' ? '' : (selectedSlot || '');
 
-        const payload = {
-            slot: chosenSlot,
-            service: `${currentService.name} — ${currentService.price} ₽`,
-            extras: extrasList,
-            prepayment: `${currentPrepayment} ₽`,
-            clientName,
-            comment: fullComment,
-            nailsPhotos: ownNailsCompressed,
-            referencePhotos: refPhotosCompressed,
-            paymentPhotos: receiptCompressed
+        const formData = new FormData();
+        formData.append('slot', chosenSlot);
+        formData.append('service', `${currentService.name} — ${currentService.price} ₽`);
+        formData.append('extras', extrasList.join(', ') || 'нет');
+        formData.append('prepayment', `${currentPrepayment} ₽`);
+        formData.append('clientName', clientName);
+        formData.append('clientUsername', tgUser?.username || '');
+        formData.append('clientId', tgUser?.id ? String(tgUser.id) : '');
+        formData.append('comment', fullComment);
+
+        for (const f of Array.from(document.getElementById('own-nails-files')?.files || [])) {
+            formData.append('own_nails', f, f.name || 'nails.jpg');
+        }
+        for (const f of Array.from(document.getElementById('ref-files')?.files || [])) {
+            formData.append('refs', f, f.name || 'ref.jpg');
+        }
+        for (const f of Array.from(document.getElementById('payment-receipt')?.files || [])) {
+            formData.append('receipt', f, f.name || 'receipt.jpg');
+        }
+
+        if (chosenSlot) {
+            removeSlotFromApp(chosenSlot);
+        }
+
+        try {
+            await fetch('https://greshnitsa-bot.onrender.com/api/booking', {
+                method: 'POST',
+                body: formData
+            });
+        } catch (e) {}
+
+        goToScreen(20);
+    }
         };
 
         if (chosenSlot) {
