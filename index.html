@@ -483,6 +483,9 @@
             </div>
         </div>
 
+        <p style="font-size: 12px; margin-bottom: 8px;">Номер телефона для связи:</p>
+        <input type="tel" id="order-phone" placeholder="+7 (999) 000-00-00" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.04); color: #fff; font-size: 13px; margin-bottom: 14px; box-sizing: border-box;">
+
         <p style="font-size: 12px; margin-bottom: 8px;">Комментарий к заказу (форма, цвета, фигурки, пожелания):</p>
         <textarea id="order-comment" rows="3" placeholder="Например: форма балерина, черно-красные цвета, серебряные фигурки..."></textarea>
 
@@ -973,8 +976,10 @@
             : '';
 
         const measures = currentCategory === 'presson' ? collectMeasures() : '';
+        const clientPhone = (document.getElementById('order-phone')?.value || '').trim();
         const baseComment = (document.getElementById('order-comment')?.value || '').trim();
         const fullComment = [
+            clientPhone ? `Тел.: ${clientPhone}` : '',
             baseComment,
             measures ? `Мерки: ${measures}` : '',
             deliveryInfo
@@ -992,6 +997,7 @@
         formData.append('clientName', clientName);
         formData.append('clientUsername', tgUser?.username || '');
         formData.append('clientId', tgUser?.id ? String(tgUser.id) : '');
+        formData.append('phone', clientPhone);
         formData.append('comment', fullComment);
 
         for (const f of Array.from(document.getElementById('own-nails-files')?.files || [])) {
@@ -1023,7 +1029,7 @@
         if (currentCategory === 'presson') {
             finalTextEl.innerText = "Спасибо за заказ! Предоплата внесена. Заказ принят, Даша напишет тебе для уточнения деталей. Накладные ногти делаются в течении 4-7 дней.\n\nЕсли прикрепляла фото или чек — отправь их прямо в чат с ботом, я передам Даше.";
         } else {
-            finalTextEl.innerText = "Спасибо за запись! Предоплата внесена. Буду ждать тебя по адресу: ул. Баумана 193, 1 подъезд, домофон не работает, напишите - я встречу!\nЗа день до записи тебе придет уведомление с напоминанием.\n\nФото своих ногтей, референсы и чек можешь скинуть прямо сюда в чат с ботом — я перешлю мастеру.";
+            finalTextEl.innerText = "Спасибо за запись! Предоплата внесена. Буду ждать тебя по адресу: ул. Баумана 193, 1 подъезд, домофон не работает, напишите - я встречу!\nЗа день до записи тебе придет уведомление с напоминанием.";
         }
     }
 
