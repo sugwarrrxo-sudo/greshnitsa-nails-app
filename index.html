@@ -707,7 +707,7 @@
         }
         el.innerHTML = urls.map((src, i) => `
             <div class="gallery-thumb">
-                <img src="${src}" alt="Фото ${i + 1}" onclick="openPhotoPreviewUrl('${src.replace(/'/g, "\\'")}')">
+                <img src="${src}" alt="Фото ${i + 1}" onclick="openPhotoPreviewUrl('${src.replace(/'/g, "\'")}')">
             </div>
         `).join('');
     }
@@ -721,7 +721,7 @@
         }
         grid.innerHTML = urls.map((src, idx) => `
             <div class="album-photo-card">
-                <img src="${src}" alt="Пример ${idx + 1}" onclick="openPhotoPreviewUrl('${src.replace(/'/g, "\\'")}')">
+                <img src="${src}" alt="Пример ${idx + 1}" onclick="openPhotoPreviewUrl('${src.replace(/'/g, "\'")}')">
             </div>
         `).join('');
     }
@@ -737,7 +737,7 @@
                 return;
             }
             el.innerHTML = urls.map((src, i) => `
-                <div class="service-thumb" onclick="event.stopPropagation(); openPhotoPreviewUrl('${src.replace(/'/g, "\\'")}')">
+                <div class="service-thumb" onclick="event.stopPropagation(); openPhotoPreviewUrl('${src.replace(/'/g, "\'")}')">
                     <img src="${src}" alt="Пример ${i + 1}">
                 </div>
             `).join('');
@@ -770,7 +770,7 @@
         container.innerHTML = slots.map(item => {
             const slotTime = typeof item === 'string' ? item : item.time;
             const hasExtra = typeof item === 'object' && item.has_extra;
-            const safeTime = slotTime.replace(/'/g, "\\'");
+            const safeTime = slotTime.replace(/'/g, "\'");
 
             const isMainSelected = selectedSlot === slotTime;
             const isExtraSelected = isMainSelected && isExtraSlot;
