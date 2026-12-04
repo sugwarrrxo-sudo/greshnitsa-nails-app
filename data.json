@@ -6,10 +6,6 @@
   "reviews": [],
   "slots": [
     {
-      "time": "28.11.2026 11:00",
-      "has_extra": false
-    },
-    {
       "time": "04.12.2026 14:00",
       "has_extra": false
     }
@@ -41,7 +37,16 @@
   "main_rules_url": "#",
   "presson_rules_url": "#",
   "sbp_payment_url": "#",
-  "bookings": [],
+  "bookings": [
+    {
+      "client_id": 467006886,
+      "client_username": "enatats",
+      "client_name": "Эна",
+      "slot": "28.11.2026 11:00",
+      "service": "Наращивание 6-7 длина — 2700 ₽",
+      "reminded": false
+    }
+  ],
   "reminders_opt_out": [],
   "hidden_slots": [
     {
