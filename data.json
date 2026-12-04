@@ -3,12 +3,7 @@
     "https://raw.githubusercontent.com/sugwarrrxo-sudo/greshnitsa-nails-app/main/assets/portfolio/20261204_145134_161708.jpg"
   ],
   "reviews": [],
-  "slots": [
-    {
-      "time": "05.12.2026 15:00",
-      "has_extra": false
-    }
-  ],
+  "slots": [],
   "presson_album": [],
   "service_examples": {
     "manicure_base": [],
@@ -49,7 +44,16 @@
     "pin1": "Pinterest 1",
     "pin2": "Pinterest 2"
   },
-  "bookings": [],
+  "bookings": [
+    {
+      "client_id": 379008881,
+      "client_username": "DnineO",
+      "client_name": "Roman",
+      "slot": "05.12.2026 15:00",
+      "service": "Наращивание 3-5 длина — 2600 ₽",
+      "reminded": false
+    }
+  ],
   "waitlist": [],
   "reminders_opt_out": [],
   "hidden_slots": [
