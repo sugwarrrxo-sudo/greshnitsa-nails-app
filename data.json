@@ -3,7 +3,12 @@
     "https://api.telegram.org/file/bot9180030244:AAGJuufEugEBs57ZdLWwEL1Q6XcZG2m2Ybg/photos/file_0.jpg"
   ],
   "reviews": [],
-  "slots": [],
+  "slots": [
+    {
+      "time": "28.11.2026 11:00",
+      "has_extra": false
+    }
+  ],
   "hidden_slots": [
     {
       "time": "28.12.2016 12:00",
@@ -19,11 +24,6 @@
       "time": "25.11.2026 14:00",
       "has_extra": true,
       "booked_by": null
-    },
-    {
-      "time": "28.11.2026 11:00",
-      "has_extra": false,
-      "booked_by": 467006886
     }
   ],
   "presson_album": [],
@@ -53,15 +53,6 @@
   "main_rules_url": "#",
   "presson_rules_url": "#",
   "sbp_payment_url": "#",
-  "bookings": [
-    {
-      "client_id": 467006886,
-      "client_username": "enatats",
-      "client_name": "������",
-      "slot": "28.11.2026 11:00",
-      "service": "�������������� �������������� (�������������������������� ��������������) ��� 1400 ���",
-      "reminded": false
-    }
-  ],
+  "bookings": [],
   "reminders_opt_out": []
 }
