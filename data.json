@@ -5,10 +5,6 @@
   "reviews": [],
   "slots": [
     {
-      "time": "04.12.2026 14:00",
-      "has_extra": false
-    },
-    {
       "time": "05.12.2026 14:00",
       "has_extra": false
     }
@@ -52,7 +48,16 @@
     "pin1": "Pinterest 1",
     "pin2": "Pinterest 2"
   },
-  "bookings": [],
+  "bookings": [
+    {
+      "client_id": 467006886,
+      "client_username": "enatats",
+      "client_name": "Эна",
+      "slot": "04.12.2026 14:00",
+      "service": "Наращивание 6-7 длина — 2700 ₽",
+      "reminded": false
+    }
+  ],
   "waitlist": [
     {
       "client_id": 467006886,
