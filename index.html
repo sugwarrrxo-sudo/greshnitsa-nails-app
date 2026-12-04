@@ -111,7 +111,7 @@
         <div class="list-item" onclick="goToScreen(13);">Пока не знаю <span>➔</span></div>
     </div>
 
-   <!-- ЭКРАН 8: Маникюр без покрытия -->
+    <!-- ЭКРАН 8: Маникюр без покрытия -->
     <div id="screen-8" class="screen">
         <h3 style="font-size: 15px; margin-bottom: 15px;">Маникюр без покрытия</h3>
 
@@ -287,7 +287,7 @@
         <a href="https://t.me/greshnlca" target="_blank" class="list-item" style="width: 100%; text-decoration: none; color: inherit;">Спросить у Даши ↗</a>
     </div>
 
-    <!-- ЭКРАН 14: Коррекция у Даши (без 6-7 и 8-10) -->
+    <!-- ЭКРАН 14: Коррекция у Даши -->
     <div id="screen-14" class="screen">
         <h3 style="font-size: 15px; margin-bottom: 15px;">Коррекция у Даши</h3>
         <div class="list-item" onclick="addServiceAndGo('Коррекция 0 длина', 1900, 15, 'correction')">0 длина — 1900 ₽</div>
@@ -601,7 +601,7 @@
     let refPhotosCompressed = [];
     let receiptCompressed = [];
 
-    function compressFileToDataUrl(file, maxSide = 260, quality = 0.38) {
+    function compressFileToDataUrl(file, maxSide = 260, quality = 0.35) {
         return new Promise((resolve) => {
             const reader = new FileReader();
             reader.onload = () => {
@@ -665,7 +665,9 @@
 
     async function loadBotData() {
         try {
-            const res = await fetch('data.json?v=' + Date.now());
+            const res = await fetch(`data.json?v=${Date.now()}&r=${Math.random().toString(36).slice(2)}`, {
+                cache: 'no-store'
+            });
             if (res.ok) {
                 const json = await res.json();
                 botData = { ...botData, ...json };
@@ -946,15 +948,6 @@
         return parts.join('; ');
     }
 
-    function collectMeasures() {
-        const left = [1, 2, 3, 4, 5].map(i => (document.getElementById(`m-l-${i}`)?.value || '').trim()).filter(Boolean);
-        const right = [1, 2, 3, 4, 5].map(i => (document.getElementById(`m-r-${i}`)?.value || '').trim()).filter(Boolean);
-        const parts = [];
-        if (left.length) parts.push(`Левая: ${left.join('/')}`);
-        if (right.length) parts.push(`Правая: ${right.join('/')}`);
-        return parts.join('; ');
-    }
-
     function submitBookingToBot() {
         const extrasList = selectedExtras.map(e => `${e.name} (${e.price > 0 ? '+' + e.price : e.price} ₽)`);
         if (isExtraSlot) {
@@ -981,8 +974,10 @@
         const tgUser = tg?.initDataUnsafe?.user;
         const clientName = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') : 'Клиент';
 
+        const chosenSlot = currentCategory === 'presson' ? '' : (selectedSlot || '');
+
         const payload = {
-            slot: currentCategory === 'presson' ? '' : (selectedSlot || ''),
+            slot: chosenSlot,
             service: `${currentService.name} — ${currentService.price} ₽`,
             extras: extrasList,
             prepayment: `${currentPrepayment} ₽`,
@@ -993,13 +988,12 @@
             paymentPhotos: receiptCompressed
         };
 
-        if (currentCategory !== 'presson' && selectedSlot) {
-            removeSlotFromApp(selectedSlot);
+        if (chosenSlot) {
+            removeSlotFromApp(chosenSlot);
         }
 
         if (tg && typeof tg.sendData === 'function') {
             const raw = JSON.stringify(payload);
-            // Лимит sendData в Telegram около 4096 байт: если с фото не влезает, шлём без тяжёлых фото
             if (raw.length <= 3900) {
                 tg.sendData(raw);
             } else {
@@ -1014,9 +1008,9 @@
     function updateFinalScreenText() {
         const finalTextEl = document.getElementById('final-dialog-text');
         if (currentCategory === 'presson') {
-            finalTextEl.innerText = "Спасибо за заказ! Предоплата внесена. Заказ принят, Даша напишет тебе для уточнения деталей. Накладные ногти делаются в течении 4-7 дней.";
+            finalTextEl.innerText = "Спасибо за заказ! Предоплата внесена. Заказ принят, Даша напишет тебе для уточнения деталей. Накладные ногти делаются в течении 4-7 дней.\n\nЕсли прикрепляла фото или чек — отправь их прямо в чат с ботом, я передам Даше.";
         } else {
-            finalTextEl.innerText = "Спасибо за запись! Предоплата внесена. Буду ждать тебя по адресу: ул. Баумана 193, 1 подъезд, домофон не работает, напишите - я встречу!\nЗа день до записи тебе придет уведомление с напоминанием.";
+            finalTextEl.innerText = "Спасибо за запись! Предоплата внесена. Буду ждать тебя по адресу: ул. Баумана 193, 1 подъезд, домофон не работает, напишите - я встречу!\nЗа день до записи тебе придет уведомление с напоминанием.\n\nФото своих ногтей, референсы и чек можешь скинуть прямо сюда в чат с ботом — я перешлю мастеру.";
         }
     }
 
