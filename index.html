@@ -539,8 +539,17 @@
         <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--accent-color);">Лист ожидания</h3>
         <p style="font-size: 12px; margin-bottom: 15px; opacity: 0.8;">Укажи несколько дат или период, в который хотелось бы попасть:</p>
         <textarea id="waitlist-text" rows="4" placeholder="Например: хочу с 1 по 10 декабря в любые дни после 18:00"></textarea>
-        <button class="btn" style="width:100%; margin-bottom:10px;" onclick="submitWaitlist()">Отправить</button>
+        <button class="btn" id="waitlist-submit-btn" style="width:100%; margin-bottom:10px;" onclick="submitWaitlist()">Отправить</button>
         <button class="btn btn-secondary" style="width:100%; margin-top:0;" onclick="closeWaitlist()">Закрыть</button>
+    </div>
+</div>
+
+<!-- Кастомное уведомление: НОГТЕПИЛКА -->
+<div id="custom-alert-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.82); justify-content:center; align-items:center; z-index:120; padding:20px;">
+    <div style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 20px; border-radius: 16px; width: 100%; max-width: 360px; text-align: center;">
+        <h3 id="custom-alert-title" style="font-size: 16px; margin-bottom: 10px; color: var(--accent-color);">НОГТЕПИЛКА</h3>
+        <p id="custom-alert-message" style="font-size: 13px; margin-bottom: 18px; opacity: 0.9; line-height: 1.45;"></p>
+        <button class="btn" style="width:100%; margin-top:0;" onclick="closeCustomAlert()">OK</button>
     </div>
 </div>
 
@@ -1169,19 +1178,63 @@
         document.getElementById('summary-box').innerHTML = html;
     }
 
+    function showNogtepilkaAlert(message) {
+        const titleEl = document.getElementById('custom-alert-title');
+        const msgEl = document.getElementById('custom-alert-message');
+        const modalEl = document.getElementById('custom-alert-modal');
+        if (titleEl) titleEl.innerText = 'НОГТЕПИЛКА';
+        if (msgEl) msgEl.innerText = message;
+        if (modalEl) modalEl.style.display = 'flex';
+    }
+
+    function closeCustomAlert() {
+        const modalEl = document.getElementById('custom-alert-modal');
+        if (modalEl) modalEl.style.display = 'none';
+    }
+
     function openWaitlist() { document.getElementById('waitlist-modal').style.display = 'flex'; }
     function closeWaitlist() { document.getElementById('waitlist-modal').style.display = 'none'; }
-    function submitWaitlist() {
+    async function submitWaitlist() {
         const text = (document.getElementById('waitlist-text')?.value || '').trim();
-        if (tg && typeof tg.sendData === 'function') {
-            tg.sendData(JSON.stringify({
-                type: 'waitlist',
-                service: `${currentService.name} — ${currentService.price} ₽`,
-                comment: text
-            }));
+        const btn = document.getElementById('waitlist-submit-btn');
+        const tgUser = tg?.initDataUnsafe?.user || {};
+        const clientName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || 'Клиент';
+
+        const payload = {
+            type: 'waitlist',
+            service: `${currentService.name} — ${currentService.price} ₽`,
+            comment: text || '-',
+            clientName,
+            clientUsername: tgUser.username || '',
+            clientId: tgUser.id ? String(tgUser.id) : ''
+        };
+
+        if (btn) {
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
         }
-        alert('Заявка в лист ожидания отправлена! Мастер свяжется с тобой, если освободится место.');
-        closeWaitlist();
+
+        try {
+            const resp = await fetch('https://greshnitsa-bot.onrender.com/api/waitlist', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!resp.ok) {
+                throw new Error('HTTP ' + resp.status);
+            }
+            const inputEl = document.getElementById('waitlist-text');
+            if (inputEl) inputEl.value = '';
+            closeWaitlist();
+            showNogtepilkaAlert('Заявка в лист ожидания отправлена! Мастер свяжется с тобой, если освободится место.');
+        } catch (err) {
+            showNogtepilkaAlert('Не удалось отправить заявку в лист ожидания. Попробуй ещё раз.');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        }
     }
 
     loadBotData();
