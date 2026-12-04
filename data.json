@@ -3,12 +3,7 @@
     "https://raw.githubusercontent.com/sugwarrrxo-sudo/greshnitsa-nails-app/main/assets/portfolio/20261204_145134_161708.jpg"
   ],
   "reviews": [],
-  "slots": [
-    {
-      "time": "05.12.2026 14:00",
-      "has_extra": false
-    }
-  ],
+  "slots": [],
   "presson_album": [],
   "service_examples": {
     "manicure_base": [],
@@ -55,6 +50,14 @@
       "client_name": "Эна",
       "slot": "04.12.2026 14:00",
       "service": "Наращивание 6-7 длина — 2700 ₽",
+      "reminded": false
+    },
+    {
+      "client_id": 467006886,
+      "client_username": "enatats",
+      "client_name": "Эна",
+      "slot": "05.12.2026 14:00",
+      "service": "Коррекция 1-2 длина — 2100 ₽",
       "reminded": false
     }
   ],
