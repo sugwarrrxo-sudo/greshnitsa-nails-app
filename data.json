@@ -67,16 +67,7 @@
       "reminded": true
     }
   ],
-  "waitlist": [
-    {
-      "client_id": 467006886,
-      "client_username": "enatats",
-      "client_name": "Эна",
-      "service": "Наращивание 6-7 длина — 2700 ₽",
-      "comment": "5.12 тест",
-      "created_at": "04.12.2026 18:18"
-    }
-  ],
+  "waitlist": [],
   "reminders_opt_out": [],
   "hidden_slots": [
     {
