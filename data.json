@@ -7,6 +7,10 @@
     {
       "time": "04.12.2026 14:00",
       "has_extra": false
+    },
+    {
+      "time": "05.12.2026 14:00",
+      "has_extra": false
     }
   ],
   "presson_album": [],
@@ -36,6 +40,18 @@
   "main_rules_url": "#",
   "presson_rules_url": "#",
   "sbp_payment_url": "#",
+  "menu_header_photo": "",
+  "btn_labels": {
+    "webapp": "Записаться в мини-приложении",
+    "price": "Прайс",
+    "instructions": "Инструкции",
+    "rules": "Правила записи",
+    "presson_rules": "Правила накладных ногтей",
+    "tg": "ТГК",
+    "master": "Написать мастеру",
+    "pin1": "Pinterest 1",
+    "pin2": "Pinterest 2"
+  },
   "bookings": [],
   "waitlist": [],
   "reminders_opt_out": [],
