@@ -948,7 +948,7 @@
         return parts.join('; ');
     }
 
-    function submitBookingToBot() {
+    async function submitBookingToBot() {
         const extrasList = selectedExtras.map(e => `${e.name} (${e.price > 0 ? '+' + e.price : e.price} ₽)`);
         if (isExtraSlot) {
             extrasList.push('+ Доп. окно (+300 ₽)');
@@ -1008,7 +1008,6 @@
 
         goToScreen(20);
     }
-        };
 
         if (chosenSlot) {
             removeSlotFromApp(chosenSlot);
