@@ -1009,23 +1009,6 @@
         goToScreen(20);
     }
 
-        if (chosenSlot) {
-            removeSlotFromApp(chosenSlot);
-        }
-
-        if (tg && typeof tg.sendData === 'function') {
-            const raw = JSON.stringify(payload);
-            if (raw.length <= 3900) {
-                tg.sendData(raw);
-            } else {
-                const litePayload = { ...payload, nailsPhotos: [], referencePhotos: [], paymentPhotos: [] };
-                tg.sendData(JSON.stringify(litePayload));
-            }
-        }
-
-        goToScreen(20);
-    }
-
     function updateFinalScreenText() {
         const finalTextEl = document.getElementById('final-dialog-text');
         if (currentCategory === 'presson') {
