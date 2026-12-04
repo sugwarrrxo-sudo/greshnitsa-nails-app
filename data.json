@@ -51,7 +51,7 @@
       "client_name": "Roman",
       "slot": "05.12.2026 15:00",
       "service": "Наращивание 3-5 длина — 2600 ₽",
-      "reminded": false
+      "reminded": true
     }
   ],
   "waitlist": [],
