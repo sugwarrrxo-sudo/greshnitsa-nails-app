@@ -78,6 +78,14 @@
       "service": "Мужской маникюр (гигиенический маникюр) — 1400 ₽",
       "comment": "-",
       "created_at": "04.12.2026 19:31"
+    },
+    {
+      "client_id": 467006886,
+      "client_username": "enatats",
+      "client_name": "Эна",
+      "service": "Наращивание 6-7 длина — 2700 ₽",
+      "comment": "тест",
+      "created_at": "05.12.2026 12:17"
     }
   ],
   "reminders_opt_out": [],
