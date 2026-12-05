@@ -101,7 +101,7 @@
       "client_name": "greshnlca",
       "slot": "06.12.2026 13:00",
       "service": "Коррекция 1-2 длина — 2100 ₽",
-      "reminded": false
+      "reminded": true
     },
     {
       "client_id": 745764359,
