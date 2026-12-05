@@ -3,12 +3,7 @@
     "https://raw.githubusercontent.com/sugwarrrxo-sudo/greshnitsa-nails-app/main/assets/portfolio/20261204_145134_161708.jpg"
   ],
   "reviews": [],
-  "slots": [
-    {
-      "time": "06.12.2026 13:00",
-      "has_extra": false
-    }
-  ],
+  "slots": [],
   "presson_album": [],
   "service_examples": {
     "manicure_base": [],
@@ -95,6 +90,14 @@
       "client_username": "greshnlca",
       "client_name": "greshnlca",
       "slot": "",
+      "service": "Коррекция 1-2 длина — 2100 ₽",
+      "reminded": false
+    },
+    {
+      "client_id": 745764359,
+      "client_username": "greshnlca",
+      "client_name": "greshnlca",
+      "slot": "06.12.2026 13:00",
       "service": "Коррекция 1-2 длина — 2100 ₽",
       "reminded": false
     }
