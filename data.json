@@ -20,7 +20,9 @@
   "welcome_photo": "",
   "menu_header_text": "ДАША ГРЕШНИЦА - ТВОЙ МАСТЕР МАНИКЮРА В ИРКУТСКЕ\n\n- Записаться — открыть мини-приложение с окошками и услугами\n- Прайс, правила и инструкции — важная информация перед визитом\n- ТГК, мастер и Pinterest — референсы и связь\n- Уведомления — напоминание за день до записи",
   "main_rules_text": "Правила записи уточняйте у мастера.",
-  "main_rules_photos": [],
+  "main_rules_photos": [
+    "https://raw.githubusercontent.com/sugwarrrxo-sudo/greshnitsa-nails-app/main/assets/main_rules_photos/20261205_095644_040269.jpg"
+  ],
   "presson_rules_text": "Правила ухода за накладными ногтями уточняйте у мастера.",
   "presson_rules_photos": [],
   "price_text": "Актуальный прайс доступен в мини-приложении «Записаться».",
